@@ -4,29 +4,45 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/gif" href="/ralsei_spin.gif">
-    <title></title>
+    <title> </title>
+    
 </head>
   <body>
     <h2 style="text-align: center; margin-top: 200px">
     <img src="/ralsei_spin.gif" width="500px">
 
+<script src="//ajax.googleapis.com/ajax/libs/jquery/1.10.1/jquery.min.js"></script>
     <script>
-      const faviconLink = document.querySelector('link[rel="icon"]');
-      const faviconFrames = [
-        '/favicon-frames/frame-0.png',
-        '/favicon-frames/frame-1.png',
-        '/favicon-frames/frame-2.png',
-        '/favicon-frames/frame-3.png',
-        '/favicon-frames/frame-4.png',
-        '/favicon-frames/frame-5.png'
-      ];
-      let frameIndex = 0;
-
-      faviconLink.type = 'image/png';
-      window.setInterval(() => {
-        faviconLink.href = faviconFrames[frameIndex];
-        frameIndex = (frameIndex + 1) % faviconFrames.length;
-      }, 100);
+    (function($){
+        $.randomImage = {
+            defaults: {
+                path: '/',
+                myImages: ['owoSpin.webp', 'ralsei_spin.gif']
+            }
+        };
+        
+        $.fn.extend({
+            randomImage:function(config) {
+                var config = $.extend({}, $.randomImage.defaults, config);
+                
+                return this.each(function() {
+                    var imageNames = config.myImages,
+                    imageNamesSize = imageNames.length,
+                    lotteryNumber = Math.floor(Math.random()*imageNamesSize),
+                    winnerImage = imageNames[lotteryNumber],
+                    fullPath = config.path + winnerImage;
+                    $(this).attr({
+                        src: fullPath,
+                        alt: winnerImage
+                    });
+                });
+            }
+        });
+    }(jQuery));
+    
+    $(document).ready(function(){
+        $('img:first').randomImage();
+    });
     </script>
   </body>
   <style>
