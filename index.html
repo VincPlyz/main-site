@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/gif" href="/ralsei_spin.gif">
+    <link rel="icon" type="image/png" href="/favicon-frames/frame-0.png">
     <title> </title>
     
 </head>
@@ -43,6 +43,26 @@
     $(document).ready(function(){
         $('img:first').randomImage();
     });
+    </script>
+    <script>
+      const faviconLink = document.querySelector('link[rel="icon"]');
+      const faviconFrames = Array.from({ length: 6 }, (_, index) => {
+        const image = new Image();
+        image.src = `/favicon-frames/frame-${index}.png`;
+        return image;
+      });
+
+      Promise.all(faviconFrames.map(image => image.decode()))
+        .then(() => {
+          let frameIndex = 0;
+          window.setInterval(() => {
+            faviconLink.href = faviconFrames[frameIndex].src;
+            frameIndex = (frameIndex + 1) % faviconFrames.length;
+          }, 100);
+        })
+        .catch(error => {
+          console.error('Could not load the animated favicon frames.', error);
+        });
     </script>
   </body>
   <style>
