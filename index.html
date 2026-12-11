@@ -5,13 +5,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/gif" href="/ralsei_spin.gif">
     <title> </title>
-    
-</head>
-  <body>
-    <h2 style="text-align: center; margin-top: 200px">
-    <img src="/ralsei_spin.gif" width="500px">
+    <style>
+      body {
+        box-sizing: border-box;
+        display: grid;
+        min-height: 100vh;
+        min-height: 100svh;
+        margin: 0;
+        padding: 1rem;
+        place-items: center;
+        image-rendering: pixelated;
+        background-color: black;
+      }
 
-<script src="//ajax.googleapis.com/ajax/libs/jquery/1.10.1/jquery.min.js"></script>
+      img {
+        display: block;
+        width: 100%;
+        max-width: 500px;
+        height: auto;
+      }
+    </style>
+</head>
+<body>
+    <main>
+      <img src="/ralsei_spin.gif" alt="Random animated image">
+    </main>
+    <script src="//ajax.googleapis.com/ajax/libs/jquery/1.10.1/jquery.min.js"></script>
     <script>
     (function($){
         $.randomImage = {
@@ -44,11 +63,5 @@
         $('img:first').randomImage();
     });
     </script>
-  </body>
-  <style>
-    body {
-      image-rendering: pixelated;
-      background-color: black;
-    }
-  </style>
+</body>
 </html>
