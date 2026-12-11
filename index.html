@@ -10,6 +10,24 @@
     <h2 style="text-align: center; margin-top: 200px">
     <img src="/ralsei_spin.gif" width="500px">
 
+    <script>
+      const faviconLink = document.querySelector('link[rel="icon"]');
+      const faviconFrames = [
+        '/favicon-frames/frame-0.png',
+        '/favicon-frames/frame-1.png',
+        '/favicon-frames/frame-2.png',
+        '/favicon-frames/frame-3.png',
+        '/favicon-frames/frame-4.png',
+        '/favicon-frames/frame-5.png'
+      ];
+      let frameIndex = 0;
+
+      faviconLink.type = 'image/png';
+      window.setInterval(() => {
+        faviconLink.href = faviconFrames[frameIndex];
+        frameIndex = (frameIndex + 1) % faviconFrames.length;
+      }, 100);
+    </script>
   </body>
   <style>
     body {
